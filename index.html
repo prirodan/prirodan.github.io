@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prirodan | Prvo priroda.</title>
+<meta name="description" content="Prirodan uskoro stiže. Prvo priroda.">
+<meta name="theme-color" content="#0a1c18">
+<meta property="og:title" content="Prirodan">
+<meta property="og:description" content="Prvo priroda. Uskoro stižemo.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1564327129940-1a4fd7f6cae5?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=630">
+<meta property="og:url" content="https://prirodan.github.io/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1c18'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='20' fill='white'%3Ep%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a1c18;color:#fff;font-family:Onest,system-ui,sans-serif}
+main{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:49% 85%}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,14,12,.86) 0%,rgba(3,14,12,.58) 28%,rgba(3,14,12,0) 58%)}
+header{position:relative;padding:clamp(24px,3vw,40px) clamp(20px,3.4vw,56px);text-align:center;font-size:clamp(30px,2.8vw,40px);line-height:1;font-weight:600;letter-spacing:-.05em;color:#0a1c18}
+.bottom{position:relative;padding:0 clamp(20px,3.4vw,56px) clamp(28px,3.6vw,56px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px}
+h1{margin:0;font-size:clamp(56px,8.4vw,136px);line-height:.98;letter-spacing:-.055em;font-weight:500}
+form{flex:0 1 440px;min-width:0}
+label{display:block;margin:0 0 16px;font-size:18px;line-height:1.45}
+.pill{display:flex;gap:6px;padding:6px;border-radius:32px;background:#fff}
+input,button{height:50px;border:0;border-radius:25px;font:400 17px Onest,system-ui,sans-serif}
+#mejl{flex:1 1 0;min-width:0;padding:0 18px;background:transparent;color:#0a1c18}
+#mejl::placeholder{color:#5b6663;opacity:1}
+button{flex:none;padding:0 24px;background:#0a1c18;color:#fff;font-weight:500;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#mejl:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#status{margin:12px 0 0;min-height:21px;font-size:14px;line-height:1.5;color:#e3eae7}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<!-- Photo: Ratt Y. on Unsplash -->
+<img src="https://images.unsplash.com/photo-1564327129940-1a4fd7f6cae5?fm=jpg&amp;q=90&amp;w=2400" srcset="https://images.unsplash.com/photo-1564327129940-1a4fd7f6cae5?fm=jpg&amp;q=90&amp;w=1600 1600w, https://images.unsplash.com/photo-1564327129940-1a4fd7f6cae5?fm=jpg&amp;q=90&amp;w=2400 2400w, https://images.unsplash.com/photo-1564327129940-1a4fd7f6cae5?fm=jpg&amp;q=90&amp;w=3200 3200w, https://images.unsplash.com/photo-1564327129940-1a4fd7f6cae5?fm=jpg&amp;q=90&amp;w=4608 4608w" sizes="(max-width: 600px) 90vh, max(100vw, 134vh)" alt="Ruka drži beli cvet ispred planina" fetchpriority="high">
+<div class="shade"></div>
+<header>prirodan</header>
+<div class="bottom">
+<h1>Prvo priroda.</h1>
+<form id="prijava">
+<label for="mejl">Uskoro stižemo. Ostavi mejl i saznaj među prvima.</label>
+<div class="pill">
+<input id="mejl" name="email" type="email" required autocomplete="email" placeholder="Tvoj mejl">
+<button type="submit">Prijavi me</button>
+</div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+<p id="status" role="status">Mejl koristimo samo da ti javimo kad krenemo. Prijave čuvamo u Google Forms.</p>
+</form>
+</div>
+</main>
+<script>
+// Sign-ups are saved in the owner's Google Form "Prirodan prijave" (see its Responses tab).
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScFa-OGm1GzoyvN0OgkTYPp68s6aTgycZfjd1fpB5nULMJUKw/formResponse';
+const EMAIL_FIELD = 'entry.871914866';
+
+const form = document.getElementById('prijava');
+const statusLine = document.getElementById('status');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (form._honey.value) return;
+  const button = form.querySelector('button');
+  button.disabled = true;
+  statusLine.textContent = 'Šaljemo…';
+  try {
+    // Google does not let other sites read its reply, so only connection errors can be caught here.
+    await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [EMAIL_FIELD]: form.email.value.trim() }) });
+    form.reset();
+    statusLine.textContent = 'Hvala! Javljamo se čim krenemo.';
+  } catch {
+    statusLine.textContent = 'Prijava nije uspela. Pokušaj ponovo.';
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
